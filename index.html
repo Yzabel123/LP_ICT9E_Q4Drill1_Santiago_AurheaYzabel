@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Q4 Drill 1</title>
+<style>
+    body {
+        font-family: arial, Helvetice, sans-serif;
+        text-align: center;
+        margin-top: 80;
+        background: lightgrey;
+        
+    }
+
+    .container {
+        background:#1e242b;
+        width:500px;
+        margin:auto;
+        padding:20px;
+        border-radius:20px;
+        color:white;
+
+    }
+
+    input{
+        padding:8px;
+        border-radius:5px;
+        border:none;
+    }
+
+    button{
+        padding: 8px 15px;
+        background:#ffc107;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+    }
+
+    .output{
+        margin-top: 15px;
+        text-align: left;
+    }
+
+    #error{
+    color:red;
+    margin-top:10px;
+    
+    
+    </style>
+    
+</head>
+<body>
+    <div class="container">
+        <h2>Electricity Consumption Classifier</h2>
+        <div class="container">
+
+<label>kWh</label>
+<input type="number" id="kwh" placeholder="Input kilowatt per hour">
+
+<button onclick="classify()">Consumption Classification</button>
+
+<p id="error"></p>
+
+</div>
+    </div>
+
+    
+    <script>
+        function classify(){
+            let kwh = Number(document.getElementById("kwh").value);
+    let message = "";
+            if(kwh < 0){
+        document.getElementById("error").innerHTML = 
+        "Please input a non-negative number.";
+        return;
+    }
+                document.getElementById("error").innerHTML = "";
+            if(kwh >= 0 && kwh <= 100){
+        message = "Lifeline Consumption : Discounted electricity rates.";
+    }
+    else if(kwh <= 200){
+        message = "Low Consumption : Normal residential rate.";
+    }
+    else if(kwh <= 300){
+        message = "Average Consumption : Typical electricity usage.";
+    }
+    else if(kwh <= 500){
+        message = "High Consumption : Higher electricity usage.";
+    }
+    else{
+        message = "Very High Consumption : Heavy electricity users.";
+    }
+             alert(message);
+}
+        </script>
+    
+</body>
+</html>
